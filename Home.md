@@ -10,7 +10,7 @@ Ceci est un project scolaire, dans le cadre d'un cours de conception API.
  - [Détails de la conception de l'API](https://github.com/prevostclementDev/api.mybad.fr/wiki/Conception)
     - [Structure du projet avec express.js](https://github.com/prevostclementDev/api.mybad.fr/wiki/Conception#structure-du-projet-avec-expressjs)
     - [Dictionnaire des données](https://github.com/prevostclementDev/api.mybad.fr/wiki/Conception#dictionnaire-des-données)
-    - [Endpoint & information supplémentaire]()
+    - [Endpoint & information supplémentaire](https://github.com/prevostclementDev/api.mybad.fr/wiki/Conception#api-endpoints)
     - [Modèle conceptuel des données MCD]()
  - [Remarques](#remarques)
  - [Références](#références)
