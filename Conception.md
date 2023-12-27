@@ -4,6 +4,8 @@ Le système de réservation est conçu à l'aide de créneaux de réservation. C
 
 Dans notre cas, avec des heures d'ouverture de 10h à 22h, cela équivaut à 720 minutes d'ouverture pour des séances de 45 minutes. Ainsi, nous disposons de 16 séances réservables par jour.
 
+Le système d'authentification est assez simple : on crée un compte via /auth/create-account, puis on se connecte via /auth/login, ce qui permet de récupérer un jeton utilisable pendant 1 heure.
+
 > [Retour à l'accueil](https://github.com/prevostclementDev/api.mybad.fr/wiki)
 
 ## Sommaire
