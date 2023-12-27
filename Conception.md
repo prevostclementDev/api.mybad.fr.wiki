@@ -6,7 +6,7 @@ Dans notre cas, avec des heures d'ouverture de 10h à 22h, cela équivaut à 720
 
 > [Retour à l'accueil](https://github.com/prevostclementDev/api.mybad.fr/wiki)
 
-## Sommaire :
+## Sommaire
 <hr>
 
 - [Structure du projet avec express.js](#structure-du-projet-avec-expressjs)
@@ -35,22 +35,22 @@ Le dossier "services" contient tout le code nécessaire au fonctionnement de not
 ## Dictionnaire des données
 <hr>
 
-### Terrain de badminton : 
+### Terrain de badminton :
 [tableName="badminton_courts"]
 - id [ TINYINT ]
 - name [ varchar(1) ]
 
-### Reservation : 
+### Reservation :
 [tableName="badminton_reservations"]
 - id [MEDIUMINT]
-- id_court [ TINYINT ] 
+- id_court [ TINYINT ]
 - slots [ TINYINT ]
 - date [ TIMESTAMP ]
 - id_user [MEDIUMINT]
 - created_at [ TIMESTAMP ]
 - deleted_at [ TIMESTAMP ]
 
-### Terrain badminton indisponibilite : 
+### Terrain badminton indisponibilite :
 [tableName="badminton_court_unavailability"]
 - id [MEDIUMINT]
 - id_court [ TINYINT ]
@@ -59,20 +59,20 @@ Le dossier "services" contient tout le code nécessaire au fonctionnement de not
 - created_at [ TIMESTAMP ]
 - deleted_at [ TIMESTAMP ]
 
-### Horaire : 
+### Horaire :
 [tableName="badminton_hourly"]
 - id  [MEDIUMINT]
-- day [ TIMESTAMP ] 
+- day [ TIMESTAMP ]
 - openTime [ ?time ]
 - closeTime [ ?time ]
 
-### Options : 
+### Options :
 [tableName="badminton_options"]
 - id  [MEDIUMINT]
 - opt_key : [varchar(255)]
 - opt_value : [ TEXT ]
 
-### User : 
+### User :
 [tableName="badminton_users"]
 - id [ MEDIUMINT ]
 - pseudo [varchar(255)]
@@ -81,5 +81,166 @@ Le dossier "services" contient tout le code nécessaire au fonctionnement de not
 - created_at [ TIMESTAMP ]
 - deleted_at [ TIMESTAMP ]
 
+## API endpoints
+<hr>
+
+
+### badminton court
+<hr>
+
+#### Tous les terrains de badminton
+> Information publique, aucune authentification nécessaire. <br>
+
+`
+curl --request GET \
+--url http://localhost:5001/badminton-court \
+--header 'content-type: application/x-www-form-urlencoded' \
+--data =
+`
+
+#### Information d'un terrain de badminton 
+> Information publique, aucune authentification nécessaire. <br>
+>
+`
+curl --request GET \
+--url http://localhost:5001/badminton-court/{id_court} \
+--header 'content-type: application/x-www-form-urlencoded' \
+--data =
+`
+<br> 
+##### Filtre :
+- ?start_date_slot=2023-12-30
+- ?end_date_slot=2023-12-31
+
+
+### badminton court reservation
+<hr>
+
+#### Toutes les reservations
+
+> Information privé authentification obligatoire
+
+`
+curl --request GET \
+--url http://localhost:5001/badminton-court/reservations \
+--header 'Authorization: Bearer {token}' \
+--header 'content-type: application/x-www-form-urlencoded' \
+--data =
+`
+
+#### Toutes les reservations par terrains
+> Information privé authentification obligatoire
+
+`
+curl --request GET \
+--url http://localhost:5001/badminton-court/{id_court}/reservations \
+--header 'Authorization: Bearer {token}' \
+--header 'content-type: application/x-www-form-urlencoded' \
+--data =
+`
+
+#### Information d'une reservation
+> Information privé authentification obligatoire
+> 
+`
+curl --request GET \
+--url http://localhost:5001/badminton-court/{id_court}/reservations/{id_reservation} \
+--header 'Authorization: Bearer {token}' \
+--header 'content-type: application/x-www-form-urlencoded' \
+--data =
+`
+
+#### Créer une reservation
+
+> Information privé authentification obligatoire
+
+`
+curl --request POST \
+--url http://localhost:5001/badminton-court/{id_court}/reservations \
+--header 'Authorization: Bearer {token}' \
+--header 'content-type: application/x-www-form-urlencoded' \
+--data day=2023-12-27 \
+--data slot=4
+`
+
+#### Annuler une reservation
+
+> Information privé authentification obligatoire
+
+`
+curl --request DELETE \
+--url http://localhost:5001/badminton-court/{id_court}/reservations/{id_reservation} \
+--header 'Authorization: Bearer {token}' \
+--header 'content-type: application/x-www-form-urlencoded' \
+--data =
+`
+
+
+### badminton court unavailability
+<hr>
+
+> Uniquement pour les administrateurs
+
+#### Toutes les indisponibilités
+
+`
+curl --request GET \
+--url http://localhost:5001/badminton-court/unavailability \
+--header 'Authorization: Bearer {token}' \
+--header 'content-type: application/x-www-form-urlencoded' \
+--data =
+`
+
+
+#### Toutes les indisponibilités par terrain
+
+`
+curl --request GET \
+--url http://localhost:5001/badminton-court/{id_court}/unavailability \
+--header 'Authorization: Bearer {token}' \
+--header 'content-type: application/x-www-form-urlencoded' \
+--data =
+`
+
+#### Ajouter une indisponibilité
+`
+curl --request POST \
+--url http://localhost:5001/badminton-court/{id_court}/unavailability \
+--header 'Authorization: Bearer {token}' \
+--header 'content-type: application/x-www-form-urlencoded' \
+--data start_date=2023-12-30 \
+--data end_date=2023-12-30
+`
+
+#### Supprimer une indisponibilité
+`
+curl --request DELETE \
+--url http://localhost:5001/badminton-court/{id_court}/unavailability/{id_unavailability} \
+--header 'Authorization: Bearer {token}' \
+--header 'content-type: application/x-www-form-urlencoded' \
+--data =
+`
+
+
+### Authentification
+<hr>
+
+#### Se connecter (récupération de token)
+`
+curl --request POST \
+--url http://localhost:5001/auth/login \
+--header 'content-type: application/x-www-form-urlencoded' \
+--data userName={user_name} \
+--data userPassword={password}
+`
+
+#### Créer un compte
+`
+curl --request POST \
+--url http://localhost:5001/auth/create-account \
+--header 'content-type: application/x-www-form-urlencoded' \
+--data userName={user_name} \
+--data userPassword={password}
+`
 
 > [Retour à l'accueil](https://github.com/prevostclementDev/api.mybad.fr/wiki)
