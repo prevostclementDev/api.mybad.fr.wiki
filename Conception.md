@@ -35,11 +35,13 @@ Le dossier "services" contient tout le code nécessaire au fonctionnement de not
 ## Dictionnaire des données
 <hr>
 
-Terrain de badminton : [tableName="badminton_courts"]
+### Terrain de badminton : 
+[tableName="badminton_courts"]
 - id [ TINYINT ]
 - name [ varchar(1) ]
 
-Reservation : [tableName="badminton_reservations"]
+### Reservation : 
+[tableName="badminton_reservations"]
 - id [MEDIUMINT]
 - id_court [ TINYINT ] 
 - slots [ TINYINT ]
@@ -48,7 +50,8 @@ Reservation : [tableName="badminton_reservations"]
 - created_at [ TIMESTAMP ]
 - deleted_at [ TIMESTAMP ]
 
-Terrain badminton indisponibilite : [tableName="badminton_court_unavailability"]
+### Terrain badminton indisponibilite : 
+[tableName="badminton_court_unavailability"]
 - id [MEDIUMINT]
 - id_court [ TINYINT ]
 - start_date_unavailability [ TIMESTAMP ]
@@ -56,18 +59,21 @@ Terrain badminton indisponibilite : [tableName="badminton_court_unavailability"]
 - created_at [ TIMESTAMP ]
 - deleted_at [ TIMESTAMP ]
 
-Horaire : [tableName="badminton_hourly"]
+### Horaire : 
+[tableName="badminton_hourly"]
 - id  [MEDIUMINT]
 - day [ TIMESTAMP ] 
 - openTime [ ?time ]
 - closeTime [ ?time ]
 
-Options : [tableName="badminton_options"]
+### Options : 
+[tableName="badminton_options"]
 - id  [MEDIUMINT]
 - opt_key : [varchar(255)]
 - opt_value : [ TEXT ]
 
-User : [tableName="badminton_users"]
+### User : 
+[tableName="badminton_users"]
 - id [ MEDIUMINT ]
 - pseudo [varchar(255)]
 - mdp [varchar(500)]
