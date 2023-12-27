@@ -7,7 +7,7 @@ Ceci est un project scolaire, dans le cadre d'un cours de conception API.
 
  - [Sujet](#sujet)
  - [Comment lancer le projet]()
- - [Détails de la conception de l'API]()
+ - [Détails de la conception de l'API](https://github.com/prevostclementDev/api.mybad.fr/wiki/Conception)
     - [Structure du projet avec express.js]()
     - [Dictionnaire des données]()
     - [Endpoint & information supplémentaire]()
