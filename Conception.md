@@ -10,7 +10,7 @@ Dans notre cas, avec des heures d'ouverture de 10h à 22h, cela équivaut à 720
 <hr>
 
 - [Structure du projet avec express.js](#structure-du-projet-avec-expressjs)
-- [Dictionnaire des données](#dictionnaire-des-donnees)
+- [Dictionnaire des données](#dictionnaire-des-données)
 - [Endpoint & information supplémentaire]()
 - [Modèle conceptuel des données MCD]()
 
