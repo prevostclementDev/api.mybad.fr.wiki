@@ -146,6 +146,10 @@ curl --request GET \
 #### Information d'un terrain de badminton
 > Information publique, aucune authentification nécessaire. <br>
 
+Cette URL donne accès au créneau réservable pour le terrain choisi. On y retrouve l'heure de début et l'heure de fin, ou bien 'null/false' si le terrain n'est pas disponible à certains créneaux.
+
+Par défaut, le système renvoie les créneaux à partir de la date actuelle jusqu'à +5 jours. On peut contrôler cela en utilisant les filtres (veillez à ne pas mettre des dates trop éloignées, car la requête risque d'être très lourde).
+
 ```http request
 curl --request GET \
 --url http://localhost:5001/badminton-court/{id_court} \
