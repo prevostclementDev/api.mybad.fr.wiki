@@ -732,7 +732,7 @@ curl --request POST \
 
 <br>
 
-#### En cas d'erreur 
+### En cas d'erreur 
 > Vous allez recevoir une réponse au format suivant -->
 ```json
 {
