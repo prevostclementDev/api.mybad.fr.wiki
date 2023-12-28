@@ -143,6 +143,34 @@ curl --request GET \
 --data =
 ```
 
+```json
+{
+  "_links": {
+    "self": {
+      "href": "/badminton-court",
+      "templated": false,
+      "deprecation": false
+    },
+    "get-one-court": {
+      "href": "/badminton-court/{id_court}?start_date_slot=2023-12-30&?end_date_slot=2023-12-31",
+      "templated": true,
+      "deprecation": false
+    }
+  },
+  "_embedded": {
+    "badmintonCourts": [
+      {
+        "name": "A",
+        "id": 1
+      }, etc ...
+    ]
+  },
+  "count": 4
+}
+```
+
+<br>
+
 #### Information d'un terrain de badminton
 > Information publique, aucune authentification nécessaire. <br>
 
@@ -155,6 +183,48 @@ curl --request GET \
 --url http://localhost:5001/badminton-court/{id_court} \
 --header 'content-type: application/x-www-form-urlencoded' \
 --data =
+```
+
+```json
+{
+  "_links": {
+    "self": {
+      "href": "/badminton-court/{id_court}?start_date_slot=2023-12-30&?end_date_slot=2023-12-31",
+      "templated": true,
+      "deprecation": false
+    },
+    "create-reservation": {
+      "href": "/badminton-court/{id_court}/reservations",
+      "templated": true,
+      "deprecation": false
+    },
+    "get-auth-token": {
+      "href": "/auth/login",
+      "templated": false,
+      "deprecation": false
+    }
+  },
+  "_embedded": {
+    "court": {
+      "name": "B",
+      "id": 2
+    },
+    "slots": [
+      {
+        "slotDay": "2023-12-28T21:00:00.278Z",
+        "slots": [
+          null,
+          {
+            "slot_id": 2,
+            "timeStart": "28/12/2023 10:45:00",
+            "timeEnd": "28/12/2023 11:30:00"
+          },
+          null, etc...
+        ]
+      }, etc...
+    ]
+  }
+}
 ```
 
 <br>
@@ -182,6 +252,44 @@ curl --request GET \
 --data =
 ```
 
+```json
+{
+  "_links": {
+    "self": {
+      "href": "/badminton-court/reservations",
+      "templated": false,
+      "deprecation": false
+    },
+    "get-all-reservations-by-court": {
+      "href": "/badminton-court/{id_court}/reservations",
+      "templated": true,
+      "deprecation": false
+    },
+    "get-one-court": {
+      "href": "/badminton-court/{id_court}?start_date_slot=2023-12-30&?end_date_slot=2023-12-31",
+      "templated": true,
+      "deprecation": false
+    }
+  },
+  "_embedded": {
+    "reservations": [
+      {
+        "id": 21,
+        "id_court": 3,
+        "slot": 4,
+        "date": "2023-12-27",
+        "id_user": 7,
+        "created_at": "2023-12-24T10:01:12.000Z",
+        "deleted_at": null
+      }, etc...
+    ]
+  },
+  "count": 1
+}
+```
+
+<br>
+
 #### Toutes les reservations par terrains
 > Information privé authentification obligatoire
 
@@ -193,6 +301,44 @@ curl --request GET \
 --data =
 ```
 
+```json
+{
+  "_links": {
+    "self": {
+      "href": "/badminton-court/reservations",
+      "templated": false,
+      "deprecation": false
+    },
+    "get-all-reservations-by-court": {
+      "href": "/badminton-court/{id_court}/reservations",
+      "templated": true,
+      "deprecation": false
+    },
+    "get-one-court": {
+      "href": "/badminton-court/{id_court}?start_date_slot=2023-12-30&?end_date_slot=2023-12-31",
+      "templated": true,
+      "deprecation": false
+    }
+  },
+  "_embedded": {
+    "reservations": [
+      {
+        "id": 21,
+        "id_court": 3,
+        "slot": 4,
+        "date": "2023-12-27",
+        "id_user": 7,
+        "created_at": "2023-12-24T10:01:12.000Z",
+        "deleted_at": null
+      }, etc...
+    ]
+  },
+  "count": 1
+}
+```
+
+<br>
+
 #### Information d'une reservation
 > Information privé authentification obligatoire
 
@@ -203,6 +349,46 @@ curl --request GET \
 --header 'content-type: application/x-www-form-urlencoded' \
 --data =
 ```
+
+```json
+{
+  "_links": {
+    "self": {
+      "href": "/badminton-court/{id_court}/reservations/{id}",
+      "templated": true,
+      "deprecation": false
+    },
+    "cancel-reservation": {
+      "href": "/badminton-court/{id_court}/reservations/{id}",
+      "templated": true,
+      "deprecation": false
+    },
+    "create-reservation": {
+      "href": "/badminton-court/{id_court}/reservations",
+      "templated": true,
+      "deprecation": false
+    }
+  },
+  "_embedded": {
+    "reservation": {
+      "id": 20,
+      "id_court": 3,
+      "slot": 4,
+      "date": "2023-12-29",
+      "id_user": 7,
+      "created_at": "2023-12-24T10:00:25.000Z",
+      "deleted_at": null,
+      "aboutSlot": {
+        "slot_id": 4,
+        "timeStart": "29/12/2023 12:15:00",
+        "timeEnd": "29/12/2023 13:00:00"
+      }
+    }
+  }
+}
+```
+
+<br>
 
 #### Créer une reservation
 
@@ -217,6 +403,40 @@ curl --request POST \
 --data slot=4
 ```
 
+```json
+{
+  "_links": {
+    "self": {
+      "href": "/badminton-court/{id_court}/reservations",
+      "templated": true,
+      "deprecation": false
+    },
+    "cancel-reservation": {
+      "href": "/badminton-court/{id_court}/reservations/{id}",
+      "templated": true,
+      "deprecation": false
+    },
+    "get-reservation-details": {
+      "href": "/badminton-court/{id_court}/reservations/{id}",
+      "templated": true,
+      "deprecation": false
+    }
+  },
+  "_embedded": {
+    "reservation": {
+      "id": 22,
+      "id_court": "2",
+      "slot": "4",
+      "date": "2023-12-31T00:00:00.000Z",
+      "id_user": 7,
+      "created_at": "2023-12-28T15:38:26.106Z"
+    }
+  }
+}
+```
+
+<br>
+
 #### Annuler une reservation
 
 > Information privé authentification obligatoire
@@ -229,6 +449,33 @@ curl --request DELETE \
 --data =
 ```
 
+```json
+{
+  "_links": {
+    "self": {
+      "href": "/badminton-court/{id_court}/reservations/{id}",
+      "templated": true,
+      "deprecation": false
+    },
+    "get-all-reservations": {
+      "href": "/badminton-court/reservations",
+      "templated": false,
+      "deprecation": false
+    },
+    "get-reservation-details": {
+      "href": "/badminton-court/{id_court}/reservations/{id}",
+      "templated": true,
+      "deprecation": false
+    }
+  },
+  "_embedded": {
+    "status": true,
+    "message": "La reservation n°22 à était annulé"
+  }
+}
+```
+
+<br>
 
 ### badminton court unavailability
 ***
@@ -236,6 +483,8 @@ curl --request DELETE \
 
 
 > Uniquement pour les administrateurs
+
+<br>
 
 #### Toutes les indisponibilités
 
@@ -247,6 +496,41 @@ curl --request GET \
 --data =
 ```
 
+```json
+{
+  "_links": {
+    "self": {
+      "href": "/badminton-court/{id_court}/unavailability",
+      "templated": true,
+      "deprecation": false
+    },
+    "add-unavailability": {
+      "href": "/badminton-court/{id_court}/unavailability",
+      "templated": true,
+      "deprecation": false
+    },
+    "get-all-unavailability": {
+      "href": "/badminton-court/unavailability",
+      "templated": false,
+      "deprecation": false
+    }
+  },
+  "_embedded": {
+    "unavailability": [
+      {
+        "id": 6,
+        "id_court": 2,
+        "start_date_unavailability": "2023-12-25",
+        "end_date_unavailability": "2023-12-27",
+        "created_at": "2023-12-24T09:05:19.000Z",
+        "deleted_at": null
+      }, etc...
+    ]
+  }
+}
+```
+
+<br>
 
 #### Toutes les indisponibilités par terrain
 
@@ -258,6 +542,42 @@ curl --request GET \
 --data =
 ```
 
+```json
+{
+  "_links": {
+    "self": {
+      "href": "/badminton-court/{id_court}/unavailability",
+      "templated": true,
+      "deprecation": false
+    },
+    "add-unavailability": {
+      "href": "/badminton-court/{id_court}/unavailability",
+      "templated": true,
+      "deprecation": false
+    },
+    "get-all-unavailability": {
+      "href": "/badminton-court/unavailability",
+      "templated": false,
+      "deprecation": false
+    }
+  },
+  "_embedded": {
+    "unavailability": [
+      {
+        "id": 6,
+        "id_court": 2,
+        "start_date_unavailability": "2023-12-25",
+        "end_date_unavailability": "2023-12-27",
+        "created_at": "2023-12-24T09:05:19.000Z",
+        "deleted_at": null
+      }, etc...
+    ]
+  }
+}
+```
+
+<br>
+
 #### Ajouter une indisponibilité
 ```http request
 curl --request POST \
@@ -268,6 +588,39 @@ curl --request POST \
 --data end_date=2023-12-30
 ```
 
+```json
+{
+  "_links": {
+    "self": {
+      "href": "/badminton-court/{id_court}/unavailability",
+      "templated": true,
+      "deprecation": false
+    },
+    "remove-unavailability": {
+      "href": "/badminton-court/{id_court}/unavailability/{id}",
+      "templated": true,
+      "deprecation": false
+    },
+    "get-all-unavailability": {
+      "href": "/badminton-court/unavailability",
+      "templated": false,
+      "deprecation": false
+    }
+  },
+  "_embedded": {
+    "unavailability": {
+      "id": 8,
+      "id_court": "2",
+      "start_date_unavailability": "2023-12-30T00:00:00.000Z",
+      "end_date_unavailability": "2023-12-30T00:00:00.000Z",
+      "created_at": "2023-12-28T15:41:39.296Z"
+    }
+  }
+}
+```
+
+<br>
+
 #### Supprimer une indisponibilité
 ```http request
     curl --request DELETE \
@@ -277,6 +630,34 @@ curl --request POST \
     --data =
 ```
 
+```json
+{
+  "_links": {
+    "self": {
+      "href": "/badminton-court/{id_court}/unavailability/{id}",
+      "templated": true,
+      "deprecation": false
+    },
+    "add-unavailability": {
+      "href": "/badminton-court/{id_court}/unavailability",
+      "templated": true,
+      "deprecation": false
+    },
+    "get-all-unavailability": {
+      "href": "/badminton-court/unavailability",
+      "templated": false,
+      "deprecation": false
+    }
+  },
+  "_embedded": {
+    "status": true,
+    "message": "L'invalidité du terrain n°2 à était annulé"
+  }
+}
+```
+
+<br>
+<br>
 
 ### Authentification
 <hr>
@@ -292,6 +673,28 @@ curl --request POST \
 --data userPassword={password}
 ```
 
+```json
+{
+  "_links": {
+    "self": {
+      "href": "/auth/login",
+      "templated": false,
+      "deprecation": false
+    },
+    "get-all-reservations": {
+      "href": "/badminton-court/reservations",
+      "templated": false,
+      "deprecation": false
+    }
+  },
+  "_embedded": {
+    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYXRhIjp7ImlkIjo3LCJwc2V1ZG8iOiJhZG15YmFkIiwidHlwZSI6ImFkbWluIn0sImlhdCI6MTcwMzc3NzM3NiwiZXhwIjoxNzAzNzgwOTc2fQ.hJSRdBzODm3jmM5pmCFajZBJagARuy0FnsB0rp0Kaug",
+    "expiresIn": 3600,
+    "expiresInUnit": "seconds"
+  }
+}
+```
+
 #### Créer un compte
 ```http request
 curl --request POST \
@@ -299,6 +702,32 @@ curl --request POST \
 --header 'content-type: application/x-www-form-urlencoded' \
 --data userName={user_name} \
 --data userPassword={password}
+```
+
+```json
+{
+  "_links": {
+    "self": {
+      "href": "/auth/login",
+      "templated": false,
+      "deprecation": false
+    },
+    "get-all-reservations": {
+      "href": "/badminton-court/reservations",
+      "templated": false,
+      "deprecation": false
+    }
+  },
+  "_embedded": {
+    "user": {
+      "id": 8,
+      "pseudo": "clementPrevost",
+      "mdp": "$2b$10$APhArbP8TPlzC47.x97v7uGnquEc.hpnbqcQofO0s3n0oVibpY9Xi",
+      "type": "admin",
+      "created_at": "2023-12-28T15:29:01.566Z"
+    }
+  }
+}
 ```
 
 <br>
