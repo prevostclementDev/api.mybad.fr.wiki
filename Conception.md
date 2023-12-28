@@ -731,9 +731,44 @@ curl --request POST \
 ```
 
 <br>
+
+#### En cas d'erreur 
+> Vous allez recevoir une réponse au format suivant -->
+```json
+{
+  "_links": {
+    "home": {
+      "href": "/",
+      "templated": false,
+      "deprecation": false
+    },
+    "self": {
+      "href": "/badminton-court/{id_court}/unavailability/{id}",
+      "templated": true,
+      "deprecation": false
+    },
+    "add-unavailability": {
+      "href": "/badminton-court/{id_court}/unavailability",
+      "templated": true,
+      "deprecation": false
+    },
+    "get-all-unavailability": {
+      "href": "/badminton-court/unavailability",
+      "templated": false,
+      "deprecation": false
+    }
+  },
+  "_embedded": {
+    "details": "Nous n'avons pas d'information supplémentaire pour cette erreur"
+  },
+  "code": "404",
+  "message": "Ressource non trouvée. La page ou l'objet que vous recherchez n'existe pas.",
+  "error": true
+}
+```
+
 <br>
-
-
+<br>
 
 ### Modèle conceptuel des données MCD
 
