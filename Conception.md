@@ -44,6 +44,13 @@ Le dossier "routes" contient un fichier permettant d'enregistrer toutes nos rout
 ### services
 Le dossier "services" contient tout le code nécessaire au fonctionnement de notre API. Notamment, le fichier "helper.js" qui regroupe les fonctions "métier" de l'API.
 
+Nous avons comme services : 
+ 
+- **db.js** : contient la connexion par default à la base de donnée
+- **helper.js** : contient toutes les fonctions utiles au système de réservation
+- **response/CustomError.js** : contient une class permettant de renvoyer des erreurs génériques au format HAL.
+- **response/hal.js** : contient une class permettant de renvoyer des informations au format HAL.
+
 <br>
 <br>
 
