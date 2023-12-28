@@ -39,7 +39,7 @@ mot de passe admybad.
 
 J'ai travaillé pour la première fois un peu plus en profondeur avec les dates en JavaScript. C'était assez compliqué, j'ai dû relire plusieurs fois les documentations pour comprendre leur fonctionnement. Je pense que l'utilisation des dates pourrait être largement améliorée.
 
-D'un point de vue global, sans avoir une grande habitude de travailler avec JavaScript, il devrait y avoir de nombreux axes d'amélioration. Je travaille habituellement avec PHP et l'implémentation est légèrement différente, notamment en ce qui concerne les notions d'asynchronicité.
+D'un point de vue global, sans avoir une grande habitude de travailler avec JavaScript notamment avec expressJS, il devrait y avoir de nombreux axes d'amélioration sur l'implémentation.
 
 ## Références
 <hr>
