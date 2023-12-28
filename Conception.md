@@ -6,18 +6,28 @@ Dans notre cas, avec des heures d'ouverture de 10h à 22h, cela équivaut à 720
 
 Le système d'authentification est assez simple : on crée un compte via /auth/create-account, puis on se connecte via /auth/login, ce qui permet de récupérer un jeton utilisable pendant 1 heure.
 
+<br>
+
 > [Retour à l'accueil](https://github.com/prevostclementDev/api.mybad.fr/wiki)
 
+<br>
+
 ## Sommaire
-<hr>
+***
 
 - [Structure du projet avec express.js](#structure-du-projet-avec-expressjs)
 - [Dictionnaire des données](#dictionnaire-des-données)
 - [Endpoint & information supplémentaire](#api-endpoints)
-- [Modèle conceptuel des données MCD]()
+- [Modèle conceptuel des données MCD](#modèle-conceptuel-des-données-mcd)
+
+<br>
+
 
 ## Structure du projet avec express.js
-<hr>
+***
+
+<br>
+
 
 ### controllers
 Le dossier "controllers" contient les routeurs du projet. Cela permet de découper le projet en plusieurs petits routeurs.
@@ -34,8 +44,12 @@ Le dossier "routes" contient un fichier permettant d'enregistrer toutes nos rout
 ### services
 Le dossier "services" contient tout le code nécessaire au fonctionnement de notre API. Notamment, le fichier "helper.js" qui regroupe les fonctions "métier" de l'API.
 
+<br>
+<br>
+
 ## Dictionnaire des données
-<hr>
+***
+<br>
 
 ### Terrain de badminton :
 [tableName="badminton_courts"]
@@ -84,23 +98,26 @@ Le dossier "services" contient tout le code nécessaire au fonctionnement de not
 - deleted_at [ TIMESTAMP ]
 
 ## API endpoints
-<hr>
+***
+<br>
 
 
 ### badminton court
-<hr>
+***
+<br>
+
 
 #### Tous les terrains de badminton
 > Information publique, aucune authentification nécessaire. <br>
 
-`
+``
 curl --request GET \
 --url http://localhost:5001/badminton-court \
 --header 'content-type: application/x-www-form-urlencoded' \
 --data =
-`
+``
 
-#### Information d'un terrain de badminton 
+#### Information d'un terrain de badminton
 > Information publique, aucune authentification nécessaire. <br>
 >
 `
@@ -109,14 +126,19 @@ curl --request GET \
 --header 'content-type: application/x-www-form-urlencoded' \
 --data =
 `
-<br> 
+
+<br>
+
 ##### Filtre :
 - ?start_date_slot=2023-12-30
 - ?end_date_slot=2023-12-31
 
+<br>
 
 ### badminton court reservation
-<hr>
+***
+<br>
+
 
 #### Toutes les reservations
 
@@ -143,7 +165,7 @@ curl --request GET \
 
 #### Information d'une reservation
 > Information privé authentification obligatoire
-> 
+>
 `
 curl --request GET \
 --url http://localhost:5001/badminton-court/{id_court}/reservations/{id_reservation} \
@@ -179,7 +201,9 @@ curl --request DELETE \
 
 
 ### badminton court unavailability
-<hr>
+***
+<br>
+
 
 > Uniquement pour les administrateurs
 
@@ -226,6 +250,8 @@ curl --request DELETE \
 
 ### Authentification
 <hr>
+<br>
+
 
 #### Se connecter (récupération de token)
 `
@@ -244,5 +270,19 @@ curl --request POST \
 --data userName={user_name} \
 --data userPassword={password}
 `
+
+<br>
+<br>
+
+
+
+### Modèle conceptuel des données MCD
+
+***
+
+![Voir l'url sur https://clementprevost.fr/uploads/img/mcd.png ](https://clementprevost.fr/uploads/img/mcd.png)
+
+<br>
+
 
 > [Retour à l'accueil](https://github.com/prevostclementDev/api.mybad.fr/wiki)
