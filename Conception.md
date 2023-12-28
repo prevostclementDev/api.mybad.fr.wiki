@@ -52,50 +52,68 @@ Le dossier "services" contient tout le code nécessaire au fonctionnement de not
 <br>
 
 ### Terrain de badminton :
-[tableName="badminton_courts"]
-- id [ TINYINT ]
-- name [ varchar(1) ]
+
+Contient tous les terrains de badminton
+
+> [tableName="badminton_courts"]
+>> - id [ TINYINT ]
+>> - name [ varchar(1) ]
 
 ### Reservation :
-[tableName="badminton_reservations"]
-- id [MEDIUMINT]
-- id_court [ TINYINT ]
-- slots [ TINYINT ]
-- date [ TIMESTAMP ]
-- id_user [MEDIUMINT]
-- created_at [ TIMESTAMP ]
-- deleted_at [ TIMESTAMP ]
+
+Contient toutes les réservations
+
+> [tableName="badminton_reservations"]
+>> - id [MEDIUMINT]
+>> - id_court [ TINYINT ]
+>> - slots [ TINYINT ]
+>> - date [ TIMESTAMP ]
+>> - id_user [MEDIUMINT]
+>> - created_at [ TIMESTAMP ]
+>> - deleted_at [ TIMESTAMP ]
 
 ### Terrain badminton indisponibilite :
-[tableName="badminton_court_unavailability"]
-- id [MEDIUMINT]
-- id_court [ TINYINT ]
-- start_date_unavailability [ TIMESTAMP ]
-- end_date_unavailability [ TIMESTAMP ]
-- created_at [ TIMESTAMP ]
-- deleted_at [ TIMESTAMP ]
+
+Contient toutes les dates d'indisponibilité (les indisponibilités fonctionnent par jour et non pas par heure).
+
+> [tableName="badminton_court_unavailability"]
+>> - id [MEDIUMINT]
+>> - id_court [ TINYINT ]
+>> - start_date_unavailability [ TIMESTAMP ]
+>> - end_date_unavailability [ TIMESTAMP ]
+>> - created_at [ TIMESTAMP ]
+>> - deleted_at [ TIMESTAMP ]
 
 ### Horaire :
-[tableName="badminton_hourly"]
-- id  [MEDIUMINT]
-- day [ TIMESTAMP ]
-- openTime [ ?time ]
-- closeTime [ ?time ]
+
+Contient l'horaire d'ouverture et de fermeture de chaque jour.
+
+> [tableName="badminton_hourly"]
+>>- id  [MEDIUMINT]
+>>- day [ TIMESTAMP ]
+>>- openTime [ ?time ]
+>>- closeTime [ ?time ]
 
 ### Options :
-[tableName="badminton_options"]
-- id  [MEDIUMINT]
-- opt_key : [varchar(255)]
-- opt_value : [ TEXT ]
+
+Contient toutes les options utiles pour le programme. Nous l'utilisons essentiellement pour la durée en minute d'une session
+
+>[tableName="badminton_options"]
+>>- id  [MEDIUMINT]
+>>- opt_key : [varchar(255)]
+>>- opt_value : [ TEXT ]
 
 ### User :
-[tableName="badminton_users"]
-- id [ MEDIUMINT ]
-- pseudo [varchar(255)]
-- mdp [varchar(500)]
-- type [ IN('user','admin') ]
-- created_at [ TIMESTAMP ]
-- deleted_at [ TIMESTAMP ]
+
+Contient tous les utilisateurs, administrateurs comme utilisateurs lambda
+
+>[tableName="badminton_users"]
+>>- id [ MEDIUMINT ]
+>>- pseudo [varchar(255)]
+>>- mdp [varchar(500)]
+>>- type [ IN('user','admin') ]
+>>- created_at [ TIMESTAMP ]
+>>- deleted_at [ TIMESTAMP ]
 
 ## API endpoints
 ***
@@ -110,22 +128,23 @@ Le dossier "services" contient tout le code nécessaire au fonctionnement de not
 #### Tous les terrains de badminton
 > Information publique, aucune authentification nécessaire. <br>
 
-``
+
+```http request
 curl --request GET \
 --url http://localhost:5001/badminton-court \
 --header 'content-type: application/x-www-form-urlencoded' \
 --data =
-``
+```
 
 #### Information d'un terrain de badminton
 > Information publique, aucune authentification nécessaire. <br>
->
-`
+
+```http request
 curl --request GET \
 --url http://localhost:5001/badminton-court/{id_court} \
 --header 'content-type: application/x-www-form-urlencoded' \
 --data =
-`
+```
 
 <br>
 
@@ -144,60 +163,60 @@ curl --request GET \
 
 > Information privé authentification obligatoire
 
-`
+```http request
 curl --request GET \
 --url http://localhost:5001/badminton-court/reservations \
 --header 'Authorization: Bearer {token}' \
 --header 'content-type: application/x-www-form-urlencoded' \
 --data =
-`
+```
 
 #### Toutes les reservations par terrains
 > Information privé authentification obligatoire
 
-`
+```http request
 curl --request GET \
 --url http://localhost:5001/badminton-court/{id_court}/reservations \
 --header 'Authorization: Bearer {token}' \
 --header 'content-type: application/x-www-form-urlencoded' \
 --data =
-`
+```
 
 #### Information d'une reservation
 > Information privé authentification obligatoire
->
-`
+
+```http request
 curl --request GET \
 --url http://localhost:5001/badminton-court/{id_court}/reservations/{id_reservation} \
 --header 'Authorization: Bearer {token}' \
 --header 'content-type: application/x-www-form-urlencoded' \
 --data =
-`
+```
 
 #### Créer une reservation
 
 > Information privé authentification obligatoire
 
-`
+```http request
 curl --request POST \
 --url http://localhost:5001/badminton-court/{id_court}/reservations \
 --header 'Authorization: Bearer {token}' \
 --header 'content-type: application/x-www-form-urlencoded' \
 --data day=2023-12-27 \
 --data slot=4
-`
+```
 
 #### Annuler une reservation
 
 > Information privé authentification obligatoire
 
-`
+```http request
 curl --request DELETE \
 --url http://localhost:5001/badminton-court/{id_court}/reservations/{id_reservation} \
 --header 'Authorization: Bearer {token}' \
 --header 'content-type: application/x-www-form-urlencoded' \
 --data =
-`
+```
 
 
 ### badminton court unavailability
@@ -209,43 +228,43 @@ curl --request DELETE \
 
 #### Toutes les indisponibilités
 
-`
+```http request
 curl --request GET \
 --url http://localhost:5001/badminton-court/unavailability \
 --header 'Authorization: Bearer {token}' \
 --header 'content-type: application/x-www-form-urlencoded' \
 --data =
-`
+```
 
 
 #### Toutes les indisponibilités par terrain
 
-`
+```http request
 curl --request GET \
 --url http://localhost:5001/badminton-court/{id_court}/unavailability \
 --header 'Authorization: Bearer {token}' \
 --header 'content-type: application/x-www-form-urlencoded' \
 --data =
-`
+```
 
 #### Ajouter une indisponibilité
-`
+```http request
 curl --request POST \
 --url http://localhost:5001/badminton-court/{id_court}/unavailability \
 --header 'Authorization: Bearer {token}' \
 --header 'content-type: application/x-www-form-urlencoded' \
 --data start_date=2023-12-30 \
 --data end_date=2023-12-30
-`
+```
 
 #### Supprimer une indisponibilité
-`
-curl --request DELETE \
---url http://localhost:5001/badminton-court/{id_court}/unavailability/{id_unavailability} \
---header 'Authorization: Bearer {token}' \
---header 'content-type: application/x-www-form-urlencoded' \
---data =
-`
+```http request
+    curl --request DELETE \
+    --url http://localhost:5001/badminton-court/{id_court}/unavailability/{id_unavailability} \
+    --header 'Authorization: Bearer {token}' \
+    --header 'content-type: application/x-www-form-urlencoded' \
+    --data =
+```
 
 
 ### Authentification
@@ -254,22 +273,22 @@ curl --request DELETE \
 
 
 #### Se connecter (récupération de token)
-`
+```http request
 curl --request POST \
 --url http://localhost:5001/auth/login \
 --header 'content-type: application/x-www-form-urlencoded' \
 --data userName={user_name} \
 --data userPassword={password}
-`
+```
 
 #### Créer un compte
-`
+```http request
 curl --request POST \
 --url http://localhost:5001/auth/create-account \
 --header 'content-type: application/x-www-form-urlencoded' \
 --data userName={user_name} \
 --data userPassword={password}
-`
+```
 
 <br>
 <br>
