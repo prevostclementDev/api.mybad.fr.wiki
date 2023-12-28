@@ -41,6 +41,8 @@ J'ai travaillé pour la première fois un peu plus en profondeur avec les dates 
 
 D'un point de vue global, sans avoir une grande habitude de travailler avec JavaScript notamment avec expressJS, il devrait y avoir de nombreux axes d'amélioration sur l'implémentation.
 
+Il y a énormément d'axes d'amélioration. Le plus difficile, selon moi, dans ce projet, était de se limiter pour ne pas en faire trop. Le sujet offre de nombreuses possibilités d'amélioration si l'on souhaite obtenir un système de réservation parfait. Par exemple, en ce qui concerne les indisponibilités des terrains, nous aurions pu les rendre indisponibles par rapport à des heures spécifiques. Cependant, cela aurait compliqué la tâche, donc j'ai décidé de me limiter à bloquer un terrain pour des journées entières. C'est un exemple parmi tant d'autres qui montre que l'on pourrait perfectionner le système au maximum. Il est probable qu'il y ait certains petits "problèmes" de fonctionnement, mais dans l'ensemble, le projet remplit toutes les exigences du sujet et de la demande du "client". Même s'il peut être perfectionné, il répond aux attentes globales.
+
 ## Références
 <hr>
 
