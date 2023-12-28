@@ -6,7 +6,7 @@ Ceci est un project scolaire, dans le cadre d'un cours de conception API.
 <hr>
 
  - [Sujet](#sujet)
- - [Comment lancer le projet]()
+ - [Comment lancer le projet](https://github.com/prevostclementDev/api.mybad.fr/wiki/Comment-lancer-le-projet)
  - [Détails de la conception de l'API](https://github.com/prevostclementDev/api.mybad.fr/wiki/Conception)
     - [Structure du projet avec express.js](https://github.com/prevostclementDev/api.mybad.fr/wiki/Conception#structure-du-projet-avec-expressjs)
     - [Dictionnaire des données](https://github.com/prevostclementDev/api.mybad.fr/wiki/Conception#dictionnaire-des-données)
